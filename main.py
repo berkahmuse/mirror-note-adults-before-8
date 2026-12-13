@@ -28,6 +28,8 @@ def build_note() -> str:
         raise ValueError(f"note is {len(note)} characters, outside 1-140")
     if "\n" in note or not note.strip():
         raise ValueError("note must be one non-blank line")
+    if note != " ".join(note.split()):
+        raise ValueError("note must read cleanly at a glance, single-spaced")
     return note
 
 
